@@ -1,40 +1,48 @@
 # SfM - Ableton Preset Renaming
 
-This shell script renames all _Samples from Mars_ `*.adg`<sup>+</sup> files  under a given directory to be formatted as:
+This script renames your _Samples from Mars_ Ableton preset files so they're organized consistently with the instrument name first.
+
+**What it does:** Renames `*.adg` files<sup>+</sup> to follow this format:
 ```
 {Instrument Name} from Mars - {Preset Name}
 ```
 
 ---
 
-<sup>+</sup> `*.adg` - Ableton device group ([Ableton file types](https://help.ableton.com/hc/en-us/articles/209769625-Live-specific-file-types))
+<sup>+</sup> `*.adg` files are Ableton preset files ([Learn more about Ableton file types](https://help.ableton.com/hc/en-us/articles/209769625-Live-specific-file-types))
 
 ---
 
-## Example Outcomes:
-| Before |After | What changed? |
+## Before & After Examples
+
+| Original Filename | New Filename | What Changed |
 | - | - | - |
-| 606 From Mars - Low Kit | 606 From Mars - Low Kit | _remains the same_ |
-| Clean Kit - Wendel From Mars | Wendel From Mars - Clean Kit | _swaps order of instrument and preset name_ |
-| Kit 2 | 2600 from Mars - Kit 2 | _adds missing instrument name_ |
-| 01. Standard Kit | Viscount from Mars - Standard Kit | _removes list number; adds missing instrument name_ |
+| 606 From Mars - Low Kit | 606 From Mars - Low Kit | Nothing (already correct) |
+| Clean Kit - Wendel From Mars | Wendel From Mars - Clean Kit | Swapped instrument and preset names |
+| Kit 2 | 2600 from Mars - Kit 2 | Added missing instrument name |
+| 01. Standard Kit | Viscount from Mars - Standard Kit | Removed list number; added instrument name |
 
-## Requirements
-All _Sample from Mars_ packs must be under the same parent directory for this to run appropriately.
+## Important Requirements
 
-#### _Warning!_ Do not run this against your general file system! 
-#### You could end up renaming other `*.adg` files not not sourced from _Samples from Mars_.
+✅ **All your _Samples from Mars_ packs should be in one parent folder**
 
-## To run this script:
-1. Copy and paste the `ableton_adg.sh` script into the directory containing all your _Samples from Mars_ packs.
-1. In your terminal, change directories to where your _Samples from Mars_ packs live
-1. Execute the script with the following command: `./ableton_adg.sh`
+⚠️ **WARNING:** Only run this script in your _Samples from Mars_ folder! Running it elsewhere could rename other `.adg` files you don't want changed.
 
-## Configurations
-All top level variables in the script:
-| Variable | Acceptable Value | What it Does |
+## How to Use
+
+1. **Copy the script** - Place `ableton_adg.sh` in the folder containing your _Samples from Mars_ packs
+2. **Open Terminal** - Navigate to that folder using `cd /path/to/your/samples-from-mars`
+3. **Run the script** - Type: `./ableton_adg.sh`
+
+## Configs
+
+You can adjust these settings at the top of the script:
+
+| Setting | Options | What It Does |
 | - | - | - |
-| `DETAILED_VIEW` | `1` | _Prints full paths and change details for filename updates_ |
-|  | `0` | _Prints only the changed filename and the original in parenthesis (if changed)_ |
-| `WRITE_MODE` | `1` | _Rewrites file name on execution_ |
-|  | `0` | _Dry run; only prints the proposed filename changes_ |
+| `DETAILED_VIEW` | `1` (on) | Shows full file paths and detailed change information |
+|  | `0` (off) | Shows only the new filename with the original in parentheses |
+| `WRITE_MODE` | `1` (on) | **Actually renames your files** (you'll be asked to confirm) |
+|  | `0` (off) | **Safe preview mode** - shows what would change without doing it |
+  
+💡 **Tip:** Keep `WRITE_MODE` at `0` first to preview changes before actually renaming files!
